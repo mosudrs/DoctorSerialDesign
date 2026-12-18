@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hind Siliguri', 'Noto Sans Bengali', Roboto, sans-serif;
+  --color-ink: #0f1b2d;
+  --color-muted: #4a5568;
+  --color-line: #c9d3e0;
+  --color-canvas: #f5f8fc;
+  --color-brand: #0a64c8;
+  --color-pressed: #084fa0;
+  --color-selected: #d3e6fa;
+  --color-tint: #eaf3fd;
+  --color-good: #166a32;
+  --color-good-icon: #1b8a3d;
+  --color-good-bg: #e6f4ea;
+  --color-warn: #924608;
+  --color-warn-icon: #b45309;
+  --color-warn-bg: #fef3c7;
+  --color-bad: #c62828;
+  --color-bad-bg: #fdecec;
+  --color-inactive: #e2e8f0;
+  --color-rail-text: #c9d3e0;
+  --shadow-card: 0 1px 3px rgba(15, 27, 45, .12);
+  --shadow-panel: 0 4px 16px rgba(15, 27, 45, .16);
+  --ease-entrance: ease-out;
+}
+
+@keyframes panel-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
